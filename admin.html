@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <style>
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --header-bg: #007bff;
+      --sidebar-bg: #2c3e50;
+      --sidebar-text: #ecf0f1;
+    }
+
+    body.dark {
+      --bg-color: #1f1f1f;
+      --text-color: #f5f5f5;
+      --card-bg: #2b2b2b;
+      --header-bg: #111;
+      --sidebar-bg: #111;
+      --sidebar-text: #ddd;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 60px 1fr;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      height: 100vh;
+    }
+
+    header {
+      grid-area: header;
+      background: var(--header-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      color: white;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar-bg);
+      padding: 20px;
+      color: var(--sidebar-text);
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      color: var(--sidebar-text);
+      text-decoration: none;
+      display: block;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+
+    .main {
+      grid-area: main;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px auto 1fr;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main";
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .sidebar a {
+        margin: 0 10px;
+      }
+
+      .sidebar h2 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Admin</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Users</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <header>
+      <h1>Admin Dashboard</h1>
+      <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+    </header>
+
+    <main class="main">
+      <div class="card">
+        <h3>Total Users</h3>
+        <p>1,235</p>
+      </div>
+      <div class="card">
+        <h3>Monthly Revenue</h3>
+        <p>₹2,50,000</p>
+      </div>
+      <div class="card">
+        <h3>Pending Requests</h3>
+        <p>48</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+  </script>
+</body>
+</html>
